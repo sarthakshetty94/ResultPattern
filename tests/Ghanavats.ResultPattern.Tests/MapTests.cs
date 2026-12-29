@@ -263,4 +263,18 @@ public class MapTests
         var actualException = Assert.Throws<ArgumentNullException>(action);
         Assert.Equal("transformer", actualException.ParamName);
     }
+
+    [Fact]
+    public void Map_ShouldThrowArgumentNullException_WhenTransformerIsNullAndResultIsNotFound()
+    {
+        // Arrange
+        var result = Result<int>.NotFound();
+
+        // Act
+        Action action = () => result.Map<string>(null!);
+
+        // Assert
+        var actualException = Assert.Throws<ArgumentNullException>(action);
+        Assert.Equal("transformer", actualException.ParamName);
+    }
 }
